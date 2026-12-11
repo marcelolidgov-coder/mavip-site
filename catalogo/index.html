@@ -77,9 +77,12 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 0 30px}foo
 .sec{border-top:1px solid var(--line);padding:14px 0}.sec h3{margin:0 0 6px;font:800 18px 'Bricolage Grotesque'}.sec p,.sec li{margin:0;color:var(--mut)}.sec ul{margin:0;padding-left:20px}
 .buy{display:flex;gap:10px;align-items:center;margin:6px 0 4px}.buy .add{flex:1;min-height:52px;background:var(--dark);color:#F5F1EA;border-color:var(--dark);font-size:16px}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.98)}.slides{scroll-behavior:smooth}}
+.cupbox{margin-top:14px;background:#fff4f8;border:1.5px dashed var(--pink);border-radius:14px;padding:12px}.cupbox label{margin-top:0}.cuprow{display:flex;gap:8px}.cuprow input{flex:1;text-transform:uppercase;font-weight:700;letter-spacing:.05em}.cuprow button{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:0 16px;font-weight:700;min-height:46px}.cupmsg{margin:8px 0 0;font-size:14px;color:#0a7d3e;font-weight:600}.cupmsg.bad{color:#c0262d}
+.cupbar{display:block;background:var(--pink);color:#fff;text-align:center;font:700 14px/1.3 Inter,sans-serif;padding:10px 14px;text-decoration:none}.cupbar b{background:#fff;color:var(--pink);padding:1px 7px;border-radius:6px}
 </style>
 </head>
 <body>
+<a class="cupbar" href="../#cupom">🎁 5% OFF na 1ª compra no Pix com o cupom <b>MAVIP5</b></a>
 <header class="top"><div class="wrap" style="padding:0"><a class="logo" href="../" style="color:inherit;text-decoration:none;display:inline-block" aria-label="Mavip Store, página inicial">ma<b>vip</b></a><h1>Achados que você vai <span>amar</span></h1><p>Tudo a pronta entrega. Escolha, monte sua sacola e finalize pelo WhatsApp.</p><div class="pills"><span>Pronta entrega</span><span>Curitiba e região</span><span>União da Vitória</span><span>Enviamos para todo o Brasil</span></div></div></header>
 <div class="wrap">
 <div class="tools"><input id="q" type="search" placeholder="Buscar produto…" aria-label="Buscar produto"><div class="chips" id="chips"></div></div>
@@ -107,6 +110,8 @@ const base=k=>String(k).split('|')[0];const it=k=>D.find(y=>y.id===base(k));cons
 const sizesOf=(x,i)=>Array.isArray(x.mt)&&x.mt[i]?String(x.mt[i]).split(',').map(v=>v.trim()).filter(Boolean):(Array.isArray(x.sz)?x.sz:[]);let selM=0,selS='';
 const tam=x=>{const m=/Tam\s+([A-Z0-9]+)/i.exec(x.n)||/\(([^)]*\d[^)]*)\)/.exec(x.n);return m?m[1]:''};
 const NAT=D.some(x=>Array.isArray(x.t)&&x.t.includes('Natal'));const cats=['Tudo',...(NAT?['🎄 Natal']:[]),...[...new Set(D.map(x=>x.c))]];const inC=x=>cat==='Tudo'||(cat==='🎄 Natal'?(Array.isArray(x.t)&&x.t.includes('Natal')):x.c===cat);
+const CUP={MAVIP5:5};let cup='';try{const u=new URLSearchParams(location.search).get('cupom');if(u&&CUP[u.toUpperCase()]){cup=u.toUpperCase();localStorage.setItem('mavip-cupom',cup)}else{const c=localStorage.getItem('mavip-cupom');if(c&&CUP[c])cup=c}}catch(e){}
+const pixT=t=>Math.round(t*(100-(CUP[cup]||0)))/100;
 let cat='Tudo',q='';const cart={};let who={nome:'',cidade:''};let cur=null;
 try{const s=JSON.parse(localStorage.getItem('mavip-cart')||'{}');for(const k in s)if(D.some(x=>x.id===base(k)))cart[k]=s[k];who=JSON.parse(localStorage.getItem('mavip-who')||'{}')||who}catch(e){}
 const save=()=>{try{localStorage.setItem('mavip-cart',JSON.stringify(cart));localStorage.setItem('mavip-who',JSON.stringify(who))}catch(e){}};
@@ -117,12 +122,13 @@ function grid(){const qq=q.toLowerCase();const L=D.filter(x=>inC(x)&&(!qq||(x.n+
 function total(){return Object.entries(cart).reduce((a,[k,n])=>a+(it(k)?.p||0)*n,0)}
 function bar(){const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#bar').classList.toggle('on',n>0);$('#bn').textContent=n+(n===1?' item na sacola':' itens na sacola');$('#bt').textContent=brl(total())}
 function msg(list){const L=list.map(([k,n])=>{const x=it(k);const l=lab(k);return `• ${n}x ${x.n}${l?' – '+l:''} (${brl(x.p)})`});const t=list.reduce((a,[k,n])=>a+(it(k)?.p||0)*n,0);
- return `Olá! Quero fazer um pedido pelo catálogo Mavip:\n\n${L.join('\n')}\n\nTotal: ${brl(t)}${who.nome?'\nNome: '+who.nome:''}${who.cidade?'\nCidade: '+who.cidade:''}`}
+ return `Olá! Quero fazer um pedido pelo catálogo Mavip:\n\n${L.join('\n')}\n\nTotal: ${brl(t)}${cup?`\nCupom: ${cup} (${CUP[cup]}% OFF no Pix, 1ª compra)\nTotal no Pix com cupom: ${brl(pixT(t))}`:''}${who.nome?'\nNome: '+who.nome:''}${who.cidade?'\nCidade: '+who.cidade:''}`}
 const wa=t=>'https://wa.me/'+TEL+'?text='+encodeURIComponent(t);
 function sheet(){const E=Object.entries(cart);
  $('#sin').innerHTML=`<div class="row"><h2 style="flex:1;margin:0;font:800 24px 'Bricolage Grotesque'">Sua sacola</h2><button id="x">Fechar</button></div>
  ${E.map(([k,n])=>{const x=it(k);const l=lab(k);return `<div class="it"><div class="g"><b>${esc(x.n)}</b>${l?`<br><span style="font-size:14px">${esc(l)}</span>`:''}<br><span style="color:var(--mut)">${brl(x.p)}</span></div><div class="step"><button data-m="${esc(k)}" aria-label="Menos">−</button><span>${n}</span><button data-p="${esc(k)}" aria-label="Mais">+</button></div></div>`}).join('')}
  <p style="font:800 26px 'Bricolage Grotesque';margin:14px 0 0">Total ${brl(total())}</p><p style="color:var(--mut);margin:2px 0 0;font-size:14px">Frete combinado pelo WhatsApp.</p>
+ <div class="cupbox"><label for="wcup">Cupom de desconto</label><div class="cuprow"><input id="wcup" value="${esc(cup)}" placeholder="Ex.: MAVIP5" autocapitalize="characters" autocomplete="off"><button id="cupok" type="button">Aplicar</button></div><p id="cupmsg" class="cupmsg">${cup?`✓ Cupom ${cup}: <b>${brl(pixT(total()))}</b> no Pix (${CUP[cup]}% OFF na 1ª compra)`:'Primeira compra? Use MAVIP5 e ganhe 5% OFF no Pix.'}</p></div>
  <label for="wn">Seu nome</label><input id="wn" value="${esc(who.nome||'')}" autocomplete="name"><label for="wc">Sua cidade</label><input id="wc" value="${esc(who.cidade||'')}">
  <a class="go" id="go" href="#" target="_blank" rel="noopener">Pedir pelo WhatsApp</a><p style="color:var(--mut);font-size:13px;text-align:center">Abre o WhatsApp com seu pedido pronto: (41) 99635-4332</p>`;
  link();$('#sheet').classList.add('on')}
@@ -160,6 +166,7 @@ document.addEventListener('click',e=>{const pk=e.target.closest('[data-pick]');i
  if(d.i!=null){go(Number(d.i));return}
  if(d.p){cart[d.p]++;save();sheet();grid();bar();return}
  if(d.m){cart[d.m]--;if(cart[d.m]<=0)delete cart[d.m];save();grid();bar();if(Object.keys(cart).length)sheet();else $('#sheet').classList.remove('on');return}
+ if(t.id==='cupok'){const v=($('#wcup').value||'').trim().toUpperCase();const m=$('#cupmsg');m.classList.remove('bad');if(!v){cup='';try{localStorage.removeItem('mavip-cupom')}catch(e){}m.textContent='Cupom removido.';link();return}if(CUP[v]){cup=v;try{localStorage.setItem('mavip-cupom',v)}catch(e){}m.innerHTML=`✓ Cupom ${v}: <b>${brl(pixT(total()))}</b> no Pix (${CUP[v]}% OFF na 1ª compra)`}else{m.textContent='Cupom inválido. Confira e tente de novo.';m.classList.add('bad')}link();return}
  if(t.id==='back'){closeV();return}
  if(t.id==='open'||t.id==='open2'){if(Object.keys(cart).length)sheet();return}if(t.id==='x'){$('#sheet').classList.remove('on')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))$('#sheet').classList.remove('on');else if(cur)closeV()}
