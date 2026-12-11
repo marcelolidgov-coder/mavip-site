@@ -1,0 +1,10 @@
+# Site Mavip Store
+
+Site publicado em mavipstore.com.br pelo Netlify.
+
+- `index.html`: página de vendas
+- `catalogo/`: catálogo de produtos (fotos em `catalogo/img/`)
+- `banners/`: banners do celular (-cel) e do computador (-pc)
+- `videos/`: vídeos video1.mp4, video2.mp4 e video3.mp4
+
+Cada mudança enviada para a branch `main` entra no ar sozinha pelo Netlify.

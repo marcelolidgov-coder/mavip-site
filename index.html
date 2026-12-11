@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mavip Store · Achados que você vai amar</title>
+<meta name="description" content="Mavip Store, loja de achados de Curitiba. Pijamas, camisetas Disney de Natal, moda infantil, beleza e eletrônicos a pronta entrega. Peça pelo WhatsApp.">
+<meta property="og:title" content="Mavip Store · Achados que você vai amar">
+<meta property="og:description" content="Pijamas, camisetas de Natal, moda infantil, beleza e eletrônicos a pronta entrega em Curitiba.">
+<meta property="og:image" content="https://www.mavipstore.com.br/banners/natal-pc.jpg">
+<meta name="theme-color" content="#151515">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F1EA;--card:#fff;--ink:#151515;--mut:#5f5a52;--line:#e6e0d5;--lime:#D9FF3F;--pink:#FF3B7F;--dark:#151515;--wa:#1fa855}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h2{font:800 clamp(30px,7vw,48px)/1.02 'Bricolage Grotesque';letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+h2 span{background:var(--lime);padding:0 .15em;border-radius:.15em;display:inline-block;transform:rotate(-1.2deg)}
+.lead{color:var(--mut);margin:0 0 20px;max-width:56ch;font-size:17px}
+section{padding:48px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--dark);background:var(--dark);color:#F5F1EA;white-space:nowrap}
+.btn.lime{background:var(--lime);color:var(--dark);border-color:var(--lime)}
+.btn.out{background:transparent;color:inherit;border-color:currentColor}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* topo */
+.nav{background:var(--dark);color:#F5F1EA;position:sticky;top:0;z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.logo{font:800 28px 'Bricolage Grotesque';letter-spacing:-1.2px;text-decoration:none}
+.logo b{background:var(--lime);color:var(--dark);border-radius:99px;padding:0 11px 4px;margin-left:2px}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+
+/* banners */
+.hero{background:var(--dark);color:#F5F1EA;padding:0 0 28px;border-bottom:8px solid var(--lime)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:block;max-width:1400px}
+.slide img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media(min-width:760px){.slide img{aspect-ratio:12/5}}
+.hero{padding-top:0}
+.slides{max-width:1400px;margin:0 auto}
+.dots{display:flex;gap:8px;justify-content:center;padding-top:16px}
+.dots button{width:10px;height:10px;min-height:0;border-radius:99px;border:0;padding:0;background:#ffffff55;cursor:pointer}
+.dots button.on{background:var(--lime);width:28px}
+
+
+/* faixa */
+.ticker{background:var(--lime);color:var(--dark);overflow:hidden;white-space:nowrap;font:800 17px 'Bricolage Grotesque';padding:12px 0;border-bottom:2px solid var(--dark)}
+.ticker div{display:inline-block;animation:tk 28s linear infinite}
+.ticker span{margin:0 18px}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+/* categorias */
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.cats{grid-template-columns:repeat(5,1fr)}}
+.cat{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;text-decoration:none;color:#fff;background:#ddd;border:1px solid var(--line)}
+.cat img{width:100%;height:100%;object-fit:cover}
+.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000b)}
+.cat b{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;font:800 22px/1.05 'Bricolage Grotesque';letter-spacing:-.02em}
+.cat small{display:block;font:600 13px Inter;opacity:.9;margin-top:4px}
+.cat.big{grid-column:span 2;aspect-ratio:auto;min-height:220px}
+@media(min-width:760px){.cat.big{grid-column:auto;aspect-ratio:3/4}}
+
+/* destaques */
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.prod{flex:0 0 min(62%,240px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.prod .im{aspect-ratio:1/1;position:relative;background:#ece6db}
+.prod .im img{width:100%;height:100%;object-fit:cover}
+.prod .tag{position:absolute;left:10px;bottom:10px;background:var(--lime);color:var(--dark);font:800 18px 'Bricolage Grotesque';padding:3px 10px;border-radius:10px}
+.prod .st{position:absolute;right:8px;top:10px;transform:rotate(6deg);border:2px solid var(--pink);color:var(--pink);background:#fffffff0;font:800 11px/1 Inter;padding:5px 7px;border-radius:7px}
+.prod .nm{padding:12px;font-weight:700;line-height:1.25}
+.prod .nm small{display:block;color:var(--mut);font-weight:500;margin-top:4px}
+
+/* vídeos */
+.vids{background:var(--dark);color:#F5F1EA}
+.vids .lead{color:#cfc9be}
+.vrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.vcard{flex:0 0 min(70%,280px);scroll-snap-align:start}
+.vbox{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#222;border:2px solid #ffffff22}
+.vbox video,.vbox img{width:100%;height:100%;object-fit:cover}
+.vbox .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#151515b0;text-align:center;padding:16px}
+.vbox .play{width:64px;height:64px;border-radius:99px;background:var(--lime);display:grid;place-items:center}
+.vbox .soon b{font:800 20px 'Bricolage Grotesque'}
+.vcard p{margin:10px 2px 0;font-weight:600}
+
+/* por que */
+.why{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.why{grid-template-columns:repeat(4,1fr)}}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.why i{font-style:normal;font-size:28px;display:block;margin-bottom:6px}
+.why h3{font:800 21px/1.1 'Bricolage Grotesque';margin:0 0 6px}
+.why p{margin:0;color:var(--mut);font-size:15px}
+
+/* como comprar */
+.steps{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 18px 72px;position:relative;min-height:84px}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:16px;width:42px;height:42px;border-radius:12px;background:var(--pink);color:#fff;font:800 24px/42px 'Bricolage Grotesque';text-align:center}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--mut);font-size:15px}
+
+/* final */
+.final{background:var(--pink);color:#fff;text-align:center;border-radius:28px;padding:40px 20px;margin:0 max(4vw,16px)}
+.final h2 span{color:var(--dark)}
+.final p{margin:0 auto 22px;max-width:44ch;font-size:18px}
+.final .bts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.final .btn.out{color:#fff}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:36px 16px 20px}
+footer a{font-weight:600}
+
+/* barra fixa */
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));background:#151515f2;backdrop-filter:blur(8px)}
+.fab .btn{flex:1;min-height:50px}
+.fab .btn.wa{flex:0 0 auto;padding:0 18px}
+@media(min-width:860px){.fab{left:auto;right:20px;bottom:20px;border-radius:18px;padding:10px}.fab .btn{flex:none}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+ <a class="logo" href="./">ma<b>vip</b></a>
+ <a class="btn lime" href="catalogo/">Ver catálogo</a>
+</div></header>
+
+<!-- BANNERS: as imagens ficam na pasta "banners" (versão -cel para celular e -pc para computador). -->
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mavip Store: achados que você vai amar</h1>
+<div class="hero">
+ <div class="slides" id="slides">
+  <a class="slide" href="catalogo/#p-camfem-natal"><picture><source media="(min-width:760px)" srcset="banners/natal-pc.jpg"><img src="banners/natal-cel.jpg" alt="Coleção de Natal: camisetas femininas Disney com a turma do Mickey, vermelha ou branca, R$ 35 cada. Pronta entrega."></picture></a>
+  <a class="slide" href="catalogo/#c-Pijamas"><picture><source media="(min-width:760px)" srcset="banners/pijamas-pc.jpg"><img src="banners/pijamas-cel.jpg" alt="Achado da semana: pijama básico por R$ 19,90. Stitch, Minnie, Panda, Vaquinha e Capivara." loading="lazy"></picture></a>
+  <a class="slide" href="catalogo/#c-Moda%20infantil"><picture><source media="(min-width:760px)" srcset="banners/infantil-pc.jpg"><img src="banners/infantil-cel.jpg" alt="Moda infantil: camisetas de personagem, Mickey, Bluey, Homem-Aranha e Patrulha Canina, R$ 24,90 cada." loading="lazy"></picture></a>
+  <a class="slide" href="catalogo/#c-Beleza"><picture><source media="(min-width:760px)" srcset="banners/beleza-pc.jpg"><img src="banners/beleza-cel.jpg" alt="Beleza: shampoo Wella Invigo 1L por R$ 189,90 e kit Revlon Uniq One com 2 unidades por R$ 139." loading="lazy"></picture></a>
+ </div>
+ <div class="dots" id="dots"></div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div>
+ <span>✦ Pronta entrega</span><span>✦ Curitiba e região</span><span>✦ Pix, dinheiro ou cartão</span><span>✦ Pedido pelo WhatsApp</span><span>✦ Enviamos pelos Correios</span>
+ <span>✦ Pronta entrega</span><span>✦ Curitiba e região</span><span>✦ Pix, dinheiro ou cartão</span><span>✦ Pedido pelo WhatsApp</span><span>✦ Enviamos pelos Correios</span>
+</div></div>
+
+<section><div class="wrap">
+ <h2>Achados que você vai <span>amar</span></h2>
+ <p class="lead">A Mavip garimpa o que é bonito, útil e com preço justo. Escolha a categoria e veja tudo no catálogo.</p>
+ <div class="cats">
+  <a class="cat big" href="catalogo/#c-Pijamas"><img src="catalogo/img/pijb-fem-minnie-p-3.jpg" alt="" loading="lazy"><b>Pijamas<small>a partir de R$ 19,90</small></b></a>
+  <a class="cat" href="catalogo/#c-Moda%20feminina"><img src="catalogo/img/camfem-natal-6.jpg" alt="" loading="lazy"><b>Moda feminina<small>Camisetas de Natal</small></b></a>
+  <a class="cat" href="catalogo/#c-Moda%20infantil"><img src="catalogo/img/caminf-mickey-2-3.jpg" alt="" loading="lazy"><b>Moda infantil<small>Personagens</small></b></a>
+  <a class="cat" href="catalogo/#c-Beleza"><img src="catalogo/img/revlon.jpg" alt="" loading="lazy"><b>Beleza<small>Wella, Revlon e mais</small></b></a>
+  <a class="cat" href="catalogo/#c-Eletr%C3%B4nicos"><img src="catalogo/img/caixinha.jpg" alt="" loading="lazy"><b>Eletrônicos<small>Som e carregador</small></b></a>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>Presentes de Natal <span>até R$ 50</span></h2>
+ <p class="lead">Lembrancinha boa e barata. Arraste para o lado e toque para ver fotos e tamanhos.</p>
+ <div class="row">
+  <a class="prod" href="catalogo/#p-pijb-fem-stitch-g"><div class="im"><img src="catalogo/img/pijb-fem-stitch-g.jpg" alt="" loading="lazy"><span class="tag">R$ 19,90</span></div><div class="nm">Pijama Básico Stitch<small>Feminino</small></div></a>
+  <a class="prod" href="catalogo/#p-caminf-mickey-2"><div class="im"><img src="catalogo/img/caminf-mickey-2-4.jpg" alt="" loading="lazy"><span class="tag">R$ 24,90</span></div><div class="nm">Camiseta Infantil Personagem<small>Mickey, Bluey, Homem-Aranha e mais</small></div></a>
+  <a class="prod" href="catalogo/#p-blusamenina"><div class="im"><img src="catalogo/img/blusamenina.jpg" alt="" loading="lazy"><span class="tag">R$ 27,90</span></div><div class="nm">Blusinha Infantil Estampada<small>100% algodão</small></div></a>
+  <a class="prod" href="catalogo/#p-oleo"><div class="im"><img src="catalogo/img/oleo.jpg" alt="" loading="lazy"><span class="tag">R$ 34,90</span></div><div class="nm">Óleo capilar Karseell Maca<small>50 ml</small></div></a>
+  <a class="prod" href="catalogo/#p-camfem-natal"><div class="im"><img src="catalogo/img/camfem-natal.jpg" alt="" loading="lazy"><span class="tag">R$ 35,00</span><span class="st">NATAL</span></div><div class="nm">Camiseta Feminina Natal Disney<small>Vermelha ou branca</small></div></a>
+  <a class="prod" href="catalogo/#p-pij-inf-natal-4"><div class="im"><img src="catalogo/img/pij-inf-natal-4.jpg" alt="" loading="lazy"><span class="tag">R$ 44,90</span></div><div class="nm">Pijama Infantil Natal<small>Unissex</small></div></a>
+ </div>
+</div></section>
+
+<!-- VÍDEOS: coloque os arquivos na pasta "videos" com estes nomes (video1.mp4, video2.mp4, video3.mp4).
+     Enquanto o arquivo não existir, aparece a foto com "Vídeo em breve". -->
+<section class="vids"><div class="wrap">
+ <h2>Veja de <span style="color:var(--dark)">pertinho</span></h2>
+ <p class="lead">Vídeos dos produtos, do jeito que chegam pra você.</p>
+ <div class="vrow">
+  <div class="vcard"><div class="vbox" data-src="videos/video1.mp4" data-poster="catalogo/img/camfem-natal-7.jpg"></div><p>Camisetas de Natal Disney</p></div>
+  <div class="vcard"><div class="vbox" data-src="videos/video2.mp4" data-poster="catalogo/img/pijb-fem-panda-g.jpg"></div><p>Pijamas básicos</p></div>
+  <div class="vcard"><div class="vbox" data-src="videos/video3.mp4" data-poster="catalogo/img/caminf-mickey-2-2.jpg"></div><p>Camisetas infantis</p></div>
+ </div>
+ <p style="margin-top:18px"><a class="btn lime" href="https://www.instagram.com/mavipstore_/" target="_blank" rel="noopener">Mais no Instagram @mavipstore_</a></p>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Por que comprar na <span>Mavip</span></h2>
+ <div class="why" style="margin-top:18px">
+  <div><i>📦</i><h3>Pronta entrega</h3><p>O que está no catálogo está aqui com a gente.</p></div>
+  <div><i>🚗</i><h3>Entrega combinada</h3><p>Curitiba, região metropolitana e União da Vitória. Para o resto do Brasil, Correios.</p></div>
+  <div><i>💳</i><h3>Pague como quiser</h3><p>Pix, dinheiro ou cartão.</p></div>
+  <div><i>💬</i><h3>Atendimento de gente</h3><p>Tirou dúvida, pediu foto, combinou tudo pelo WhatsApp.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>Como comprar</h2>
+ <ol class="steps" style="margin-top:18px">
+  <li><b>Abra o catálogo</b><span>Veja fotos, medidas e tamanhos de cada produto.</span></li>
+  <li><b>Monte sua sacola</b><span>Toque em adicionar nos produtos que você quer.</span></li>
+  <li><b>Envie pelo WhatsApp</b><span>A gente confirma o estoque, o frete e o pagamento.</span></li>
+ </ol>
+</div></section>
+
+<div class="final">
+ <h2>Bora garimpar <span>seu achado?</span></h2>
+ <p>Tudo a pronta entrega e com preço justo. O catálogo é atualizado sempre que chega novidade.</p>
+ <div class="bts">
+  <a class="btn" href="catalogo/">Abrir o catálogo</a>
+  <a class="btn out" href="https://wa.me/5541996354332?text=Oi%2C%20vim%20pelo%20site%20da%20Mavip!" target="_blank" rel="noopener">Falar no WhatsApp</a>
+ </div>
+</div>
+
+<footer>Mavip Store · Curitiba/PR<br><a href="https://www.instagram.com/mavipstore_/">@mavipstore_</a> · <a href="https://wa.me/5541996354332">(41) 99635-4332</a><br>Preços e estoque podem mudar.</footer>
+
+<nav class="fab" aria-label="Ações rápidas">
+ <a class="btn lime" href="catalogo/">🛍️ Ver catálogo</a>
+ <a class="btn wa" href="https://wa.me/5541996354332?text=Oi%2C%20vim%20pelo%20site%20da%20Mavip!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">WhatsApp</a>
+</nav>
+
+<script>
+// Banners: bolinhas + troca automática a cada 6 segundos
+(function(){
+ const s=document.getElementById('slides'),d=document.getElementById('dots'),n=s.children.length;
+ for(let i=0;i<n;i++){const b=document.createElement('button');b.setAttribute('aria-label','Banner '+(i+1));b.onclick=()=>{go(i);stop()};d.appendChild(b)}
+ const cur=()=>Math.round(s.scrollLeft/s.clientWidth);
+ const mark=()=>[...d.children].forEach((b,i)=>b.classList.toggle('on',i===cur()));
+ const go=i=>s.scrollTo({left:i*s.clientWidth,behavior:'smooth'});
+ let t=null;const stop=()=>{clearInterval(t);t=null};
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go((cur()+1)%n),6000);
+ s.addEventListener('scroll',mark,{passive:true});s.addEventListener('touchstart',stop,{passive:true});mark();
+})();
+// Vídeos: mostra o vídeo se o arquivo existir; senão, a foto com "Vídeo em breve"
+document.querySelectorAll('.vbox').forEach(box=>{
+ const soon=()=>{box.innerHTML='<img src="'+box.dataset.poster+'" alt="" loading="lazy"><div class="soon"><div class="play"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#151515"/></svg></div><b>Vídeo em breve</b></div>'};
+ const v=document.createElement('video');
+ v.controls=true;v.playsInline=true;v.preload='metadata';v.poster=box.dataset.poster;v.src=box.dataset.src;
+ v.onerror=soon;box.appendChild(v);
+});
+</script>
+</body>
+</html>
