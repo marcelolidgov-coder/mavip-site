@@ -4,7 +4,41 @@
 
 # Pijamas básicos antigos viraram o Baby Doll Queridinho (11/12/2026)
 [[redirects]]
-  from = "/p/pijb-fem-*"
+  from = "/p/pijb-fem-capivara-g/*"
   to = "/p/pijb-queridinho/"
   status = 301
-  force = true
+
+[[redirects]]
+  from = "/p/pijb-fem-capivara-m/*"
+  to = "/p/pijb-queridinho/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pijb-fem-minnie-p/*"
+  to = "/p/pijb-queridinho/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pijb-fem-panda-g/*"
+  to = "/p/pijb-queridinho/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pijb-fem-stitch-g/*"
+  to = "/p/pijb-queridinho/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pijb-fem-vaquinha-g/*"
+  to = "/p/pijb-queridinho/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pijb-fem-vaquinha-gg/*"
+  to = "/p/pijb-queridinho/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pijb-fem-vaquinha-m/*"
+  to = "/p/pijb-queridinho/"
+  status = 301
