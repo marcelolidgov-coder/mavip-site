@@ -42,3 +42,49 @@
   from = "/p/pijb-fem-vaquinha-m/*"
   to = "/p/pijb-queridinho/"
   status = 301
+
+# Pijamas Luxo juntados (12/12/2026)
+[[redirects]]
+  from = "/p/pij-fem-lhama-m/*"
+  to = "/p/pij-luxo-fem/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pij-fem-natal-p/*"
+  to = "/p/pij-luxo-fem/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pij-fem-coracoes-m/*"
+  to = "/p/pij-luxo-fem/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pij-fem-coracoes-p/*"
+  to = "/p/pij-luxo-fem/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pij-fem-lhama-g/*"
+  to = "/p/pij-luxo-fem/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pij-inf-natal-4/*"
+  to = "/p/pij-luxo-inf/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pij-fem-lhama-p/*"
+  to = "/p/pij-luxo-fem/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pij-inf-natal-6/*"
+  to = "/p/pij-luxo-inf/"
+  status = 301
+
+[[redirects]]
+  from = "/p/pij-fem-capivara-gg/*"
+  to = "/p/pij-luxo-fem/"
+  status = 301
