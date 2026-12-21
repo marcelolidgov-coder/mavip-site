@@ -1,4 +1,4 @@
-# Site Mavip Store
+# Site MAVIP | Presentes e Pijamas
 
 Site publicado em mavipstore.com.br pelo Netlify.
 
